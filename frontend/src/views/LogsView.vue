@@ -240,7 +240,7 @@ const pageSize = ref(10)
 
 const fetchLogs = async () => {
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/logs/recent?limit=50')
+    const res = await fetch('/api/logs/recent?limit=50')
     if (res.ok) {
       logs.value = await res.json()
     }

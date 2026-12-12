@@ -87,7 +87,7 @@ const isTogglingAI = ref(false)
 
 const fetchAIStatus = async () => {
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/stats/ai-status')
+    const res = await fetch('/api/stats/ai-status')
     if (res.ok) {
       const data = await res.json()
       aiEnabled.value = data.ai_enabled
@@ -101,7 +101,7 @@ const toggleAI = async () => {
   if (isTogglingAI.value) return
   isTogglingAI.value = true
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/stats/ai-toggle', {
+    const res = await fetch('/api/stats/ai-toggle', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ enabled: !aiEnabled.value })
@@ -121,8 +121,8 @@ let timer = null
 const fetchData = async () => {
   try {
     const [resStats, resLogs] = await Promise.all([
-      fetch('http://127.0.0.1:8000/api/stats/overview'),
-      fetch('http://127.0.0.1:8000/api/logs/recent')
+      fetch('/api/stats/overview'),
+      fetch('/api/logs/recent')
     ])
     if (resStats.ok) stats.value = await resStats.json()
     if (resLogs.ok) recentLogs.value = await resLogs.json()
