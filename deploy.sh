@@ -32,10 +32,7 @@ ${LOG_DIR}/modsec_audit.log {
     notifempty
     compress
     delaycompress
-    create 0644 root root
-    postrotate
-        docker kill -s USR1 waf-nginx-modsec >/dev/null 2>&1 || true
-    endscript
+    copytruncate
 }
 EOF
 fi
